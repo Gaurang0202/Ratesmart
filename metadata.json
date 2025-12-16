@@ -1,0 +1,5 @@
+{
+  "name": "PantryChef - Smart Meal Planner",
+  "description": "Generate personalized weekly meal plans based on the ingredients you already have. Reduce waste, save money, and eat well.",
+  "requestFramePermissions": []
+}
