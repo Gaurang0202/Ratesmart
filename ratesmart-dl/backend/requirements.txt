@@ -1,0 +1,76 @@
+# ── Web framework ─────────────────────────────────────────────────────────────
+# FastAPI 0.115+ fully supports Python 3.13
+fastapi
+uvicorn[standard]
+gunicorn
+python-multipart
+httpx
+
+# ── Database ──────────────────────────────────────────────────────────────────
+# SQLAlchemy 2.0.36+ ships 3.13 wheels
+sqlalchemy
+asyncpg
+alembic
+# psycopg2-binary kept for Alembic offline; asyncpg used at runtime
+psycopg2-binary
+
+# ── Validation / Settings ─────────────────────────────────────────────────────
+# Pydantic 2.10+ has 3.13 wheels + uses the new __pydantic_complete__ protocol
+pydantic
+pydantic-settings
+pydantic[email]
+email-validator
+
+# ── Auth / Security ───────────────────────────────────────────────────────────
+# python-jose: still works on 3.13 (pure-Python fallback when needed)
+python-jose[cryptography]
+# passlib: bcrypt 4.x ships a 3.13 wheel; passlib 1.7.4 still required as wrapper
+passlib[bcrypt]
+bcrypt
+cryptography
+
+# ── Rate Limiting ─────────────────────────────────────────────────────────────
+slowapi
+redis
+
+# ── Caching / Task Queue ──────────────────────────────────────────────────────
+# Celery 5.4.2+ tested on 3.13
+celery
+flower
+
+# ── ML / AI ───────────────────────────────────────────────────────────────────
+# transformers 4.47+ declares python_requires=">=3.9" and ships 3.13-compatible code
+transformers
+# PyTorch 2.5.1 is the first release with official CPython 3.13 wheels
+torch
+# sentence-transformers 3.3+ works on 3.13
+sentence-transformers
+# scikit-learn 1.6+ ships 3.13 wheels
+scikit-learn
+# numpy 2.1+ ships 3.13 wheels (numpy 1.x dropped 3.13 support)
+numpy
+joblib
+# tokenizers 0.21 ships 3.13 wheels (Rust-based, needs matching HF stack)
+tokenizers
+# huggingface-hub needed explicitly to pin a 3.13-tested version
+huggingface-hub
+
+# ── Scraping ──────────────────────────────────────────────────────────────────
+beautifulsoup4
+lxml
+
+# ── Seeding ───────────────────────────────────────────────────────────────────
+faker
+
+# ── Logging / Monitoring ──────────────────────────────────────────────────────
+prometheus-fastapi-instrumentator
+
+# ── Misc ──────────────────────────────────────────────────────────────────────
+python-dotenv
+aiofiles
+pillow
+
+# ── Testing ───────────────────────────────────────────────────────────────────
+pytest
+pytest-asyncio
+anyio

@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=74.0", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "ratesmart-dl"
+version = "1.0.0"
+description = "AI-powered product rating, recommendation & price comparison platform"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+# Suppress bcrypt/passlib version warning on 3.13
+filterwarnings = [
+    "ignore::UserWarning:passlib",
+    "ignore::DeprecationWarning:pkg_resources",
+]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = [
+    "jose.*",
+    "passlib.*",
+    "celery.*",
+    "slowapi.*",
+    "transformers.*",
+    "torch.*",
+    "sklearn.*",
+    "sentence_transformers.*",
+    "prometheus_fastapi_instrumentator.*",
+    "bs4.*",
+    "faker.*",
+]
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+select = ["E", "F", "I", "N", "UP", "S", "B", "A"]
+ignore = ["S101", "B008", "A003"]
